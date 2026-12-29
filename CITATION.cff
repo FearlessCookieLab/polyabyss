@@ -4,6 +4,7 @@ title: "Polyabyss: a multi-school knowledge map of psychology (demo showcase, RU
 authors:
   - name: "Fearless Cookie"
 type: software
+doi: 10.5281/zenodo.25741084
 license: CC-BY-NC-4.0
 repository-code: "https://github.com/FearlessCookieLab/polyabyss"
 url: "https://fearlesscookielab.github.io/polyabyss/"

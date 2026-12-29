@@ -1,5 +1,7 @@
 # Polyabyss — a council of psychology schools
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25741084.svg)](https://doi.org/10.5281/zenodo.25741084)
+
 [Русский](README.md) · **Open the universe in your browser:** https://fearlesscookielab.github.io/polyabyss/
 
 Polyabyss ("many-faced abyss") looks at one case through ten schools of psychology at once and grounds every view in books and open research rather than a model's general knowledge.
@@ -36,6 +38,10 @@ The method builds on the open study [Human Dilemma Test](https://github.com/Fear
 ## Full version
 
 The case council, bot auditing and key-based access to the map for your own systems run in the private version. For clinics, services and teams building mental-health AI assistants: write via this repository's [Issues](https://github.com/FearlessCookieLab/polyabyss/issues).
+
+## How to cite
+
+Fearless Cookie. (2026). *Polyabyss: a multi-school knowledge map of psychology (demo showcase, RU/EN/AR)*. Zenodo. https://doi.org/10.5281/zenodo.25741084
 
 ## License
 

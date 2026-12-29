@@ -1,5 +1,7 @@
 # Polyabyss — консилиум школ психологии
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25741084.svg)](https://doi.org/10.5281/zenodo.25741084)
+
 [English](README.en.md) · **Открыть вселенную в браузере:** https://fearlesscookielab.github.io/polyabyss/
 
 Polyabyss (Полиабисс, «многоликая бездна») — система, которая смотрит на один случай глазами десяти школ психологии сразу и опирается на книги и открытые исследования, а не на «общие знания» модели.
@@ -36,6 +38,10 @@ Polyabyss (Полиабисс, «многоликая бездна») — сис
 ## Полная версия
 
 Консилиум по случаю, проверка ботов и карта по ключу для своих систем работают в закрытой версии. Для клиник, сервисов и команд, которые делают ИИ-помощников в ментальном здоровье: напишите через [Issues](https://github.com/FearlessCookieLab/polyabyss/issues) этого репозитория.
+
+## Как цитировать
+
+Fearless Cookie. (2026). *Polyabyss: a multi-school knowledge map of psychology (demo showcase, RU/EN/AR)*. Zenodo. https://doi.org/10.5281/zenodo.25741084
 
 ## Лицензия
 
