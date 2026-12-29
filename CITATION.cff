@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this showcase, please cite it as below."
+title: "Polyabyss: a multi-school knowledge map of psychology (demo showcase, RU/EN/AR)"
+authors:
+  - name: "Fearless Cookie"
+type: software
+license: CC-BY-NC-4.0
+repository-code: "https://github.com/FearlessCookieLab/polyabyss"
+url: "https://fearlesscookielab.github.io/polyabyss/"
+date-released: 2026-12-29
+version: "1.0"

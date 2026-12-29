@@ -1,0 +1,13 @@
+{
+  "title": "Polyabyss: a multi-school knowledge map of psychology (demo showcase, RU/EN/AR)",
+  "upload_type": "other",
+  "description": "<p>Polyabyss is a council of ten psychology schools for practitioners and an auditing layer for mental-health AI bots. This record is the demo showcase: an interactive knowledge universe built from 20 books across 10 schools (3,851 concepts, 4,472 links, 825 communities, 232 cross-school bridges), in Russian, English and Arabic. Book texts, the agent and the knowledge base are not included.</p><p>Method basis: Human Dilemma Test, https://doi.org/10.5281/zenodo.25623646</p><p>Live page: https://fearlesscookielab.github.io/polyabyss/</p>",
+  "creators": [{"name": "Fearless Cookie"}],
+  "license": "CC-BY-NC-4.0",
+  "keywords": ["psychology", "knowledge graph", "mental health", "AI safety", "LLM evaluation", "psychotherapy schools", "Polyabyss"],
+  "language": "rus",
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25623646", "relation": "isDerivedFrom", "scheme": "doi", "resource_type": "dataset"},
+    {"identifier": "https://fearlesscookielab.github.io/polyabyss/", "relation": "isSupplementedBy", "scheme": "url"}
+  ]
+}
