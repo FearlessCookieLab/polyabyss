@@ -707,7 +707,10 @@ function poLang(){ const ms = K.uzly.filter(u => u.m).sort((a,b) => net.getConne
   document.querySelectorAll('#mostyList .pill').forEach(p => p.onclick = () => { document.querySelectorAll('#mostyList .pill').forEach(x => x.classList.remove('on')); p.classList.add('on');
     svet([p.dataset.i], [], true); net.focus(p.dataset.i, {scale:1.3, animation:{duration:800}}); });
   if (tekRz) pokazRz(tekRz); }
-$('#dostBtn').onclick = () => { $('#dostBox').classList.remove('hide'); $('#dostBox').scrollIntoView({behavior:'smooth'}); };
+const NASH = /(^|\.)fearlesscookielab\.github\.io$|(^|\.)cookie\.rassvet-ai\.com$/.test(location.hostname);   // заявки принимаются только с наших адресов
+$('#dostBtn').onclick = () => { if (!NASH) { window.open('https://fearlesscookielab.github.io/polyabyss/#dostup', '_blank', 'noopener'); return; }
+  $('#dostBox').classList.remove('hide'); $('#dostBox').scrollIntoView({behavior:'smooth'}); };
+if (location.hash === '#dostup' && NASH) setTimeout(() => $('#dostBtn').click(), 400);
 $('#fClose').onclick = () => $('#dostBox').classList.add('hide');
 $('#fSend').onclick = async () => { const t = Object.assign({}, T[L], DOP[L]); const email = $('#fEmail').value.trim();
   if (!email || !$('#fSogl').checked) { $('#fSt').textContent = t.f_nado; return; }
