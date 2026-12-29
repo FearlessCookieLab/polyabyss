@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25741084.svg)](https://doi.org/10.5281/zenodo.25741084)
 
-[Русский](README.md) · **Open the universe in your browser:** https://fearlesscookielab.github.io/polyabyss/
+[Русский](README.md) · **Open the universe in your browser:** https://fearlesscookielab.github.io/polyabyss/ · [Hugging Face](https://huggingface.co/spaces/FearlessCookie/polyabyss)
 
 Polyabyss ("many-faced abyss") looks at one case through ten schools of psychology at once and grounds every view in books and open research rather than a model's general knowledge.
 

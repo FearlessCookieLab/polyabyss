@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25741084.svg)](https://doi.org/10.5281/zenodo.25741084)
 
-[English](README.en.md) · **Открыть вселенную в браузере:** https://fearlesscookielab.github.io/polyabyss/
+[English](README.en.md) · **Открыть вселенную в браузере:** https://fearlesscookielab.github.io/polyabyss/ · [Hugging Face](https://huggingface.co/spaces/FearlessCookie/polyabyss)
 
 Polyabyss (Полиабисс, «многоликая бездна») — система, которая смотрит на один случай глазами десяти школ психологии сразу и опирается на книги и открытые исследования, а не на «общие знания» модели.
 
