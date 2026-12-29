@@ -19,7 +19,8 @@ This is the **demo map**: the universe only, without the agent and without book 
 - 3,851 concepts, 4,472 links, 825 communities;
 - 232 bridges — themes where schools meet (grief, guilt, shame, sleep, boundaries…);
 - three languages: Russian, English, Arabic (right-to-left);
-- hover a point for its name, hover a link for "what → where" and the link type in words.
+- hover a point for its name, hover a link for "what → where" and the link type in words;
+- 3 ready analyses (grief, jealousy, guilt) in three languages: click one and the answer's bridges light up on the map.
 
 The full map currently covers about 670 books (≈128k concepts) and grows every night.
 

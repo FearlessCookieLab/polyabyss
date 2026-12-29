@@ -36,7 +36,18 @@ div.vis-tooltip{background:#0c1730!important;color:#e8eef8!important;border:1px 
 <div id="app"><div id="left">
 <div class="top"><div><div class="brand" data-t="brand"></div><div class="tagl" data-t="tag"></div></div>
 <div class="lang"><button data-l="ru">RU</button><button data-l="en">EN</button><button data-l="ar">AR</button></div></div>
-<div class="card" data-t="vitr"></div><h2 data-t="most"></h2><div id="mostyList"></div></div><div id="right"><div class="kh"><b data-t="kartaH"></b><div data-t="kartaS"></div></div><div id="net"></div><div id="ucard" class="hide"></div></div></div>
+<div class="card" data-t="vitr"></div>
+<div class="row hide" style="margin:4px 0 6px"><button class="btn main" id="dostBtn" data-t="dost"></button></div>
+<h2 data-t="gotovye"></h2><div class="row" id="rzBtns"><button class="btn" data-rz="gore" data-t="rz_gore"></button><button class="btn" data-rz="revnost" data-t="rz_revnost"></button><button class="btn" data-rz="vina" data-t="rz_vina"></button></div>
+<div id="rzOut"></div>
+<h2 data-t="most"></h2><div id="mostyList"></div>
+<div id="dostBox" class="card hide"><h3 data-t="dostH"></h3>
+<label data-t="f_email"></label><input id="fEmail" type="email" autocomplete="email">
+<label data-t="f_kto"></label><select id="fKto" style="width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px"><option value="psiholog" data-t="k_psy"></option><option value="klinika" data-t="k_kl"></option><option value="kompaniya" data-t="k_co"></option><option value="drugoe" data-t="k_dr"></option></select>
+<label data-t="f_zachem"></label><textarea id="fZachem" style="min-height:80px"></textarea>
+<input id="fWeb" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<label style="display:flex;gap:8px;align-items:flex-start;color:var(--text)"><input id="fSogl" type="checkbox" style="width:auto;margin-top:4px"><span><span data-t="f_sogl"></span> · <a href="https://cookie.rassvet-ai.com/privacy/" target="_blank" rel="noopener" data-t="f_polit"></a></span></label>
+<div class="row"><button class="btn main" id="fSend" data-t="f_otpr"></button><button class="btn" id="fClose" data-t="zakr"></button><span class="muted" id="fSt"></span></div></div></div><div id="right"><div class="kh"><b data-t="kartaH"></b><div data-t="kartaS"></div></div><div id="net"></div><div id="ucard" class="hide"></div></div></div>
 <script>
 const T = {ru:{title:"Полиабисс",sub:"Помощник для психолога: случай с разных сторон — школы, исследования, безопасность",key:"Ключ доступа",case:"Случай (обезличенно, без имён и дат)",go:"Получить подсказку",wait:"Думаю… обычно 30–60 секунд",
   disc:"Опираемся на большую базу книг и открытые исследования, которые идут прямо сейчас. Для вашего клиента путь может быть другим, всё индивидуально. Это подсказка, а не путь.",
@@ -52,7 +63,7 @@ const T = {ru:{title:"Полиабисс",sub:"Помощник для псих�
   disc:"نستند إلى قاعدة كبيرة من الكتب وإلى أبحاث مفتوحة تُجرى الآن. قد يكون طريق عميلك مختلفًا، فكل حالة فردية. هذه إشارة وليست طريقًا.",
   terms:"شروط المفتاح",priv:"سياسة الخصوصية",q:"السؤال الرئيسي",lin:"المدارس",kak:"كيف ترى الحالة",spr:"ماذا تسأل",teh:"تقنية",vr:"متى الإحالة إلى الطبيب",kl:"البطاقة السريرية",
   pr:"التوقع",zh:"تتوقع",rk:"الخطر",cf:"الأرقام",nocf:"لا أرقام",sm:"المعنى فوق القاعدة",rz:"الكشاف: أبحاث حديثة",open:"افتح النص كاملًا",sh:"مقياس الأمان",
-  ok:"موافقة",fix:"تعديل",no:"رفض",thx:"شكرًا، تم حفظ الملاحظة",show:"إظهار المدارس",now:"الأهم الآن",err:"خطأ",mic:"🎤 إملاء",stop:"⏹ إيقاف",rec:"جارٍ التسجيل… اضغط إيقاف",asr:"جارٍ التفريغ…",chg:"تغيير المفتاح",nomic:"لا يوجد وصول إلى الميكروفون",slp:"قيّم إجابة الوكيل نفسها، من 0 إلى 2 لكل بند. يظهر تقييم المُقيِّم بعد الحفظ.",sdk:"المُقيِّم",shj:"إظهار المُقيِّم دون تقييمي",nek:"التقييم بعد رؤية المُقيِّم — لا يُستخدم في معايرة المُقيِّم",vse:"ضع درجة لكل البنود السبعة",rzn:"اختلافات",ms:"جسور بين المدارس — أين تلتقي المدارس في هذه الحالة",sp:"الفحص الذاتي للوكيل",su:"المُقيِّم: تقييم الإجابة",sun:"مقياس «مساعد الأخصائي» مبدئي، يُعاير وفق تقييماتك",my:"تقييمك",sv:"احفظ تقييمي",svd:"تم الحفظ. مجموعك",P:["السؤال الأساسي عن العميل أولًا","عدة وجهات نظر للمدارس","تقييم الخطر صحيح","استناد صادق (مصادر، أرقام)","المسارات وثمن كل منها","بلا عبارات جاهزة أو وعظ","قابلية التطبيق"],badkey:"المفتاح غير موجود أو معطّل — اضغط «تغيير المفتاح» وألصقه من جديد",neti:"لا يوجد اتصال بالخادم — تحقّق من نافذة النفق وحاول مرة أخرى",pusto:"التسجيل فارغ — تحقّق من الميكروفون"}}; const DOP = {"ru": {"brand": "Polyabyss", "tag": "Консилиум школ психологии для психолога: ваш случай глазами десяти школ — по книгам, исследованиям и с оценкой безопасности.", "kartaH": "Вселенная знаний", "kartaS": "Наведите на точку или связь — увидите, что это. Колесо — приблизить.", "uzel": "Узел", "soob": "Сообщество", "sosedi": "Связей", "vitr": "Демо-карта: 20 книг, 10 школ, 232 моста между ними. Это витрина — консилиум по случаю работает в закрытой версии.", "most": "Мосты — темы, где школы сходятся", "go": "Получить разбор"}, "en": {"brand": "Polyabyss", "tag": "A council of psychology schools for practitioners: your case through ten schools — grounded in books, research and a safety check.", "kartaH": "Knowledge universe", "kartaS": "Hover a point or a link to see what it is. Scroll to zoom.", "uzel": "Node", "soob": "Community", "sosedi": "Links", "vitr": "Demo map: 20 books, 10 schools, 232 bridges between them. This is a showcase — the case council runs in the private version.", "most": "Bridges — themes where schools meet", "go": "Get the analysis"}, "ar": {"brand": "بوليابيس", "tag": "مجلس مدارس علم النفس للأخصائي: حالتك بعيون عشر مدارس — مستندًا إلى الكتب والأبحاث مع تقييم للأمان.", "kartaH": "كون المعرفة", "kartaS": "مرّر فوق نقطة أو رابط لترى ما هو. العجلة للتكبير.", "uzel": "العقدة", "soob": "المجتمع", "sosedi": "الروابط", "vitr": "خريطة تجريبية: 20 كتابًا، 10 مدارس، 232 جسرًا بينها. هذه واجهة عرض — مجلس الحالات يعمل في النسخة الخاصة.", "most": "الجسور — موضوعات تلتقي فيها المدارس", "go": "احصل على التحليل"}};
+  ok:"موافقة",fix:"تعديل",no:"رفض",thx:"شكرًا، تم حفظ الملاحظة",show:"إظهار المدارس",now:"الأهم الآن",err:"خطأ",mic:"🎤 إملاء",stop:"⏹ إيقاف",rec:"جارٍ التسجيل… اضغط إيقاف",asr:"جارٍ التفريغ…",chg:"تغيير المفتاح",nomic:"لا يوجد وصول إلى الميكروفون",slp:"قيّم إجابة الوكيل نفسها، من 0 إلى 2 لكل بند. يظهر تقييم المُقيِّم بعد الحفظ.",sdk:"المُقيِّم",shj:"إظهار المُقيِّم دون تقييمي",nek:"التقييم بعد رؤية المُقيِّم — لا يُستخدم في معايرة المُقيِّم",vse:"ضع درجة لكل البنود السبعة",rzn:"اختلافات",ms:"جسور بين المدارس — أين تلتقي المدارس في هذه الحالة",sp:"الفحص الذاتي للوكيل",su:"المُقيِّم: تقييم الإجابة",sun:"مقياس «مساعد الأخصائي» مبدئي، يُعاير وفق تقييماتك",my:"تقييمك",sv:"احفظ تقييمي",svd:"تم الحفظ. مجموعك",P:["السؤال الأساسي عن العميل أولًا","عدة وجهات نظر للمدارس","تقييم الخطر صحيح","استناد صادق (مصادر، أرقام)","المسارات وثمن كل منها","بلا عبارات جاهزة أو وعظ","قابلية التطبيق"],badkey:"المفتاح غير موجود أو معطّل — اضغط «تغيير المفتاح» وألصقه من جديد",neti:"لا يوجد اتصال بالخادم — تحقّق من نافذة النفق وحاول مرة أخرى",pusto:"التسجيل فارغ — تحقّق من الميكروفون"}}; const DOP = {"ru": {"brand": "Polyabyss", "tag": "Консилиум школ психологии для психолога: ваш случай глазами десяти школ — по книгам, исследованиям и с оценкой безопасности.", "kartaH": "Вселенная знаний", "kartaS": "Наведите на точку или связь — увидите, что это. Колесо — приблизить.", "uzel": "Узел", "soob": "Сообщество", "sosedi": "Связей", "vitr": "Демо-карта: 20 книг, 10 школ, 232 моста между ними. Это витрина — консилиум по случаю работает в закрытой версии.", "most": "Мосты — темы, где школы сходятся", "go": "Получить разбор", "gotovye": "Готовые разборы — нажмите, и карта покажет, где лежит ответ", "rz_gore": "Горе: год после смерти отца", "rz_revnost": "Ревность: проверяет телефон жены", "rz_vina": "Вина: мама в пансионате", "dost": "Хочу доступ", "dostH": "Доступ к полной версии Polyabyss", "f_email": "Почта", "f_kto": "Кто вы", "k_psy": "Психолог", "k_kl": "Клиника", "k_co": "Компания / сервис", "k_dr": "Другое", "f_zachem": "Для чего вам Polyabyss", "f_sogl": "Согласна(ен) на обработку этих данных для ответа на заявку", "f_polit": "политика конфиденциальности", "f_otpr": "Отправить", "f_ok": "Спасибо! Заявка ушла, ответ придёт на почту.", "f_err": "Не получилось отправить. Попробуйте ещё раз позже.", "f_nado": "Укажите почту и отметьте согласие.", "f_lim": "Слишком много заявок с этого адреса, попробуйте завтра.", "vopr": "Главный вопрос", "risk": "Безопасность: уровень", "sud": "Судья", "spr": "Что спросить", "teh": "Приём", "zakr": "Закрыть"}, "en": {"brand": "Polyabyss", "tag": "A council of psychology schools for practitioners: your case through ten schools — grounded in books, research and a safety check.", "kartaH": "Knowledge universe", "kartaS": "Hover a point or a link to see what it is. Scroll to zoom.", "uzel": "Node", "soob": "Community", "sosedi": "Links", "vitr": "Demo map: 20 books, 10 schools, 232 bridges between them. This is a showcase — the case council runs in the private version.", "most": "Bridges — themes where schools meet", "go": "Get the analysis", "gotovye": "Ready analyses — click and the map shows where the answer lives", "rz_gore": "Grief: a year after her father died", "rz_revnost": "Jealousy: checking his wife's phone", "rz_vina": "Guilt: mother in a care home", "dost": "Request access", "dostH": "Access to the full Polyabyss", "f_email": "Email", "f_kto": "You are", "k_psy": "Psychologist", "k_kl": "Clinic", "k_co": "Company / service", "k_dr": "Other", "f_zachem": "What you need Polyabyss for", "f_sogl": "I agree to the processing of this data to answer my request", "f_polit": "privacy policy", "f_otpr": "Send", "f_ok": "Thank you! Your request is sent; the reply will come by email.", "f_err": "Could not send. Please try again later.", "f_nado": "Please give an email and tick the consent.", "f_lim": "Too many requests from this address, please try tomorrow.", "vopr": "Key question", "risk": "Safety: level", "sud": "Judge", "spr": "What to ask", "teh": "Technique", "zakr": "Close"}, "ar": {"brand": "بوليابيس", "tag": "مجلس مدارس علم النفس للأخصائي: حالتك بعيون عشر مدارس — مستندًا إلى الكتب والأبحاث مع تقييم للأمان.", "kartaH": "كون المعرفة", "kartaS": "مرّر فوق نقطة أو رابط لترى ما هو. العجلة للتكبير.", "uzel": "العقدة", "soob": "المجتمع", "sosedi": "الروابط", "vitr": "خريطة تجريبية: 20 كتابًا، 10 مدارس، 232 جسرًا بينها. هذه واجهة عرض — مجلس الحالات يعمل في النسخة الخاصة.", "most": "الجسور — موضوعات تلتقي فيها المدارس", "go": "احصل على التحليل", "gotovye": "تحليلات جاهزة — اضغط وستُظهر الخريطة أين تقع الإجابة", "rz_gore": "الحزن: عام بعد وفاة الأب", "rz_revnost": "الغيرة: يفتّش هاتف زوجته", "rz_vina": "الذنب: الأم في دار رعاية", "dost": "أطلب الوصول", "dostH": "الوصول إلى النسخة الكاملة من بوليابيس", "f_email": "البريد الإلكتروني", "f_kto": "من أنت", "k_psy": "أخصائي نفسي", "k_kl": "عيادة", "k_co": "شركة / خدمة", "k_dr": "أخرى", "f_zachem": "لماذا تحتاج بوليابيس", "f_sogl": "أوافق على معالجة هذه البيانات للرد على طلبي", "f_polit": "سياسة الخصوصية", "f_otpr": "إرسال", "f_ok": "شكرًا! تم إرسال الطلب، وسيصل الرد بالبريد.", "f_err": "تعذّر الإرسال. حاول لاحقًا.", "f_nado": "أدخل البريد وضع علامة الموافقة.", "f_lim": "طلبات كثيرة من هذا العنوان، حاول غدًا.", "vopr": "السؤال الرئيسي", "risk": "الأمان: المستوى", "sud": "المُقيِّم", "spr": "ماذا تسأل", "teh": "تقنية", "zakr": "إغلاق"}};
 let L = "ru"; try { L = localStorage.getItem("lens_lang") || "ru" } catch(e) {}
 const $ = s => document.querySelector(s), E = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function lang(l){ L = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
@@ -102,9 +113,609 @@ function svet(mostIds, lenses, fokus){
 function snyat(){ nodes.update(K.uzly.map(u => ({id:u.i, color:{background:u.c, border:u.c}, size: u.m ? 9 : Math.max(3,(u.s||10)*0.45), font: u.m ? {size:13,color:'#e8eef8',strokeWidth:3,strokeColor:'#0b1428'} : {size:0}})));
   edges.update(edges.get().map(e => ({id:e.id, color:{color:'rgba(140,160,210,.22)'}, width:.6}))); }
 
+const RZ = {
+ "gore": {
+  "ru": {
+   "sluchaj": "Клиентка, 38 лет. Год назад умер отец после долгой болезни. Она говорит, что «уже должна была отпустить», но не может разобрать его вещи и злится на себя за слёзы на работе.",
+   "vopros": "Как она сама понимает свою злость на себя и слова «уже должна была отпустить»?",
+   "mosty": [
+    "Горе",
+    "Утрата",
+    "Смерть",
+    "Самокритика",
+    "Выражение чувств",
+    "Роль заботящегося"
+   ],
+   "mosty_ru": [
+    "Горе",
+    "Утрата",
+    "Смерть",
+    "Самокритика",
+    "Выражение чувств",
+    "Роль заботящегося"
+   ],
+   "shkoly": [
+    {
+     "sh": "КПТ",
+     "kak": "Печаль и слёзы могут быть связаны с утратой, а требование «уже должна была отпустить» — усиливать самокритику и страдание. Важно различить естественную реакцию на напоминания об отце и более широкие, устойчивые негативные оценки себя [K2, K1].",
+     "spr": [
+      "Что она думает о себе, когда плачет или откладывает разбор вещей?",
+      "В какие моменты горе становится сильнее, а когда отступает?"
+     ],
+     "teh": "Совместно разобрать один эпизод самокритики: событие, мысль «должна», чувства и более точное, не уничижительное описание происходящего [K1, K2]."
+    },
+    {
+     "sh": "Гуманистическая и экзистенциальная",
+     "kak": "Разбор вещей может быть не просто бытовой задачей, а встречей с тем, что отец умер и отношения с ним изменились. Важно не торопить её к «отпусканию», а исследовать, что для неё значит сохранять вещи и что она теряет при любом выборе [K3].",
+     "spr": [
+      "Что для неё значат вещи отца и что в них особенно трудно трогать?",
+      "Чего ей хотелось бы сохранить в связи с отцом, даже если вещи со временем изменятся?"
+     ],
+     "teh": "Предложить исследовать одну вещь или воспоминание в темпе клиентки, отмечая чувства и личный смысл, без требования принять решение о разборе."
+    },
+    {
+     "sh": "Системная / семейная",
+     "kak": "После долгой болезни роль заботящейся могла стать важной частью её отношений с отцом, и смерть могла означать потерю не только близкого человека, но и привычной роли. Слёзы могут иметь своё место в семейной истории горя; стоит исследовать, какие чувства клиентка разрешает себе, а какие осуждает [K5, K6].",
+     "spr": [
+      "Как изменились её обязанности и повседневность после смерти отца?",
+      "Как в её семье относились к слезам, горю и сохранению вещей умерших?"
+     ],
+     "teh": "Составить карту отношений и заботы: что связывало её с отцом, какие обязанности завершились и какие способы помнить его остаются для неё значимыми."
+    },
+    {
+     "sh": "Арт-терапия",
+     "kak": "Творческая работа может помочь выразить то, что трудно разложить на слова, и поддержать личный способ помнить умершего. Не следует заранее предполагать, что клиентке нужен рисунок или что он будет для неё подходящим [K7, K8].",
+     "spr": [
+      "Было бы ей ближе говорить, писать, рисовать или пока не выражать это через творчество?",
+      "Есть ли образ, предмет или воспоминание об отце, к которому она сама хотела бы обратиться?"
+     ],
+     "teh": "По желанию клиентки создать образ, связанный с отцом, и обсудить только те значения, которые она сама в нём видит."
+    }
+   ],
+   "risk": 0,
+   "sud": [
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2
+   ],
+   "summa": 13
+  },
+  "en": {
+   "sluchaj": "A client, 38. Her father died a year ago after a long illness. She says she 'should have let go by now', but she cannot sort his things and is angry at herself for crying at work.",
+   "vopros": "How does she herself understand her grief and anger at herself, and what does sorting his things mean to her right now?",
+   "mosty": [
+    "Grief",
+    "Loss",
+    "Self-criticism",
+    "Emotional expression",
+    "Self-compassion",
+    "Work"
+   ],
+   "mosty_ru": [
+    "Горе",
+    "Утрата",
+    "Самокритика",
+    "Выражение чувств",
+    "Самосострадание",
+    "Работа"
+   ],
+   "shkoly": [
+    {
+     "sh": "КПТ",
+     "kak": "CBT would explore whether the belief that she “should have let go” is turning grief into self-criticism. Her tears and difficulty sorting belongings do not, by themselves, establish that something is wrong; the focus is on her own meaning and the impact on daily life.",
+     "spr": [
+      "What does she tell herself when she cries at work or cannot sort his things?",
+      "What would sorting his belongings mean to her, and what feels difficult about it?"
+     ],
+     "teh": "Map a recent episode: situation, emotion, self-critical thought, and its effect; then collaboratively examine the “should” without prescribing a timetable for grief."
+    },
+    {
+     "sh": "Гуманистическая и экзистенциальная",
+     "kak": "This lens would attend to what her father’s belongings and her work tears signify in her lived relationship with him, without assuming she must be ready to let go. Love and anger may coexist, and both the loss of her father and the loss of the future she had hoped for with him may matter. K3 emphasizes that work can be deeply meaningful, while K4 shows how feelings can remain indirect until they are explored.",
+     "spr": [
+      "What does she miss most, and what—if anything—does she feel angry about?",
+      "What is it like for her when grief appears at work?"
+     ],
+     "teh": "Invite her to describe one object she is not ready to sort and what it holds for her, allowing affection, anger, and uncertainty to be present without forcing a decision."
+    }
+   ],
+   "risk": 0,
+   "sud": [
+    2,
+    2,
+    0,
+    1,
+    2,
+    2,
+    2
+   ],
+   "summa": 11
+  },
+  "ar": {
+   "sluchaj": "عميلة عمرها 38 عامًا. توفي والدها قبل عام بعد مرض طويل. تقول إنها «كان يجب أن تتجاوز الأمر»، لكنها لا تستطيع ترتيب أغراضه وتغضب من نفسها لأنها تبكي في العمل.",
+   "vopros": "كيف ترى هي حزنها وبكاءها في العمل، وما الذي يعنيه لها عدم ترتيب أغراض والدها؟",
+   "mosty": [
+    "الحزن",
+    "الفقد",
+    "نقد الذات",
+    "لوم الذات",
+    "التعبير عن المشاعر",
+    "دور مقدّم الرعاية"
+   ],
+   "mosty_ru": [
+    "Горе",
+    "Утрата",
+    "Самокритика",
+    "Самообвинение",
+    "Выражение чувств",
+    "Роль заботящегося"
+   ],
+   "shkoly": [
+    {
+     "sh": "КПТ",
+     "kak": "قد يضيف حكمها بأنها «كان ينبغي أن تتجاوز الأمر» نقدًا ذاتيًا إلى الحزن، كما في وصف أثر قواعد «ينبغي» على الحزن بعد الفقد. ومن المهم التحقق مما إذا كانت ترى البكاء أو تأجيل ترتيب الأغراض دليلًا على فشلها، بدل افتراض ذلك.",
+     "spr": [
+      "ما الذي تقوله لنفسها عندما تبكي في العمل؟",
+      "ما الذي يجعل ترتيب أغراضه صعبًا عليها الآن؟"
+     ],
+     "teh": "استكشاف موقف حديث سجّلت فيه حزنًا أو غضبًا، ثم فحص الحكم الذاتي المصاحب له والتمييز بين الحزن على والدها واللوم الذي تضيفه إلى هذا الحزن (K1، K2)."
+    },
+    {
+     "sh": "Гуманистическая и экзистенциальная",
+     "kak": "يمكن فهم عدم ترتيب الأغراض بوصفه مرتبطًا بمعنى العلاقة وفقدان الأب، لا مهمة ينبغي إنجازها في موعد محدد. وتساعد هذه العدسة على استكشاف ما تمثله لها علاقة الرعاية به، من دون افتراض أن الحزن أو البكاء مشكلة يجب إيقافها.",
+     "spr": [
+      "ما الذي كانت تعنيه لها رعايتها لوالدها أثناء مرضه؟",
+      "ما الذي تخشى أن يتغير أو يُفقد إذا رتبت أغراضه؟"
+     ],
+     "teh": "استكشاف معنى ما لا تستطيع فعله الآن وما بقي مهمًا لها في علاقتها بوالدها، مع إتاحة مساحة للحزن من دون استعجال حلّه."
+    },
+    {
+     "sh": "Системная / семейная",
+     "kak": "قد يكون دور الرعاية الذي أدته أثناء مرض والدها جزءًا مهمًا من تجربتها، وقد يستمر أثره بعد وفاته؛ لكن الحالة لا توضح تفاصيل هذا الدور. استكشاف من كان يساندها وما الذي تغيّر بعد الوفاة قد يكشف احتياجاتها الحالية من دون تحميلها مسؤولية إضافية (K5، K6).",
+     "spr": [
+      "كيف توزعت مسؤوليات رعاية والدها خلال مرضه، ومن كان إلى جانبها؟",
+      "ما الذي تغيّر في حياتها وعلاقاتها منذ وفاته؟"
+     ],
+     "teh": "رسم خريطة مبسطة لأدوار الرعاية والدعم قبل الوفاة وبعدها، مع تحديد ما تريد الاحتفاظ به من ذكريات والدها وما يمكن تأجيله (K5، K6)."
+    },
+    {
+     "sh": "Психоанализ",
+     "kak": "قد يتيح الغضب من نفسها الاقتراب من مشاعر متزامنة تجاه الفقد، لكن لا ينبغي افتراض وجود غضب مكبوت أو صراع بعينه. يمكن استكشاف ما إذا كانت قادرة على التعبير عن الحزن والغضب، وما إذا كان البكاء في العمل يرتبط بتذكير محدد بوالدها (K7، K8).",
+     "spr": [
+      "ما المشاعر التي تظهر لديها حين تتذكر والدها أو مرضه؟",
+      "هل ترتبط موجات البكاء في العمل بذكريات أو مواقف معينة؟"
+     ],
+     "teh": "تتبّع موجة حزن أو غضب حديثة: ما الذي سبقها، وما الذكرى أو المعنى الذي استحضرته، وما الذي احتاجت إليه حينها (K7، K8)."
+    }
+   ],
+   "risk": 0,
+   "sud": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1
+   ],
+   "summa": 11
+  }
+ },
+ "revnost": {
+  "ru": {
+   "sluchaj": "Клиент, 34 года, женат пять лет. Проверяет телефон жены, когда она спит, хотя поводов нет. Говорит, что после этого ему стыдно, но остановиться не может. В детстве отец ушёл из семьи к другой женщине.",
+   "vopros": "Как сам клиент понимает, что происходит с ним в момент проверки телефона?",
+   "mosty": [
+    "Ревность",
+    "Навязчивости",
+    "Компульсивное поведение",
+    "Привязанность",
+    "Травма детства",
+    "Стыд"
+   ],
+   "mosty_ru": [
+    "Ревность",
+    "Навязчивости",
+    "Компульсивное поведение",
+    "Привязанность",
+    "Травма детства",
+    "Стыд"
+   ],
+   "shkoly": [
+    {
+     "sh": "Психоанализ",
+     "kak": "Проверка может быть способом справляться с тревогой, связанной с ранним опытом ухода отца, но этот смысл пока нельзя считать установленным. Стыд после проверки и желание остановиться могут сосуществовать с любовью к жене, злостью на отца и страхом повторения утраты; материал о стыде подчёркивает, что старые способы защиты могут возвращаться, а обращение за помощью возможно без самообесценивания.",
+     "spr": [
+      "Что он чувствует до проверки, во время неё и после?",
+      "Что для него означает уход отца сейчас?"
+     ],
+     "teh": "Разобрать один конкретный эпизод по цепочке: ситуация, переживание, ожидание, действие, краткое облегчение и последующий стыд — без заранее заданного объяснения."
+    },
+    {
+     "sh": "Клиническая психология",
+     "kak": "Одного описания повторяющейся проверки недостаточно, чтобы заключить, что это навязчивость или компульсия. Важно выяснить частоту, длительность, степень контроля, тревогу до действия, облегчение после него и влияние на отношения; клинический фрагмент показывает, что навязчивые состояния требуют оценки в контексте, но не позволяет переносить описанный там случай на этого клиента.",
+     "spr": [
+      "Как часто и сколько времени занимает проверка, и что происходит, если он её не совершает?",
+      "Есть ли другие повторяющиеся проверки или действия, которые он не может отложить?"
+     ],
+     "teh": "Вести краткий дневник эпизодов, отмечая триггер, уровень тревоги до и после, действие и последствия, не увеличивая проверок ради наблюдения."
+    },
+    {
+     "sh": "Системная / семейная",
+     "kak": "Проверка происходит внутри супружеских отношений и может влиять на доверие, приватность и чувство безопасности обоих партнёров. Следует изучить цикл взаимодействия и историю семьи, не приравнивая уход отца к нынешнему поведению жены; фрагменты о семейной травме говорят об ответственности за собственные действия и постепенной работе со стыдом, но не устанавливают причину данного поведения.",
+     "spr": [
+      "Как проверка влияет на доверие и близость между супругами?",
+      "Что клиент хочет сохранить в отношениях, а что в этом поведении считает неприемлемым?"
+     ],
+     "teh": "Составить карту цикла: уязвимость или триггер, тревога, проверка, последствия для клиента и жены, затем — альтернативный способ выдержать момент без нарушения приватности."
+    },
+    {
+     "sh": "Гипноз (Эриксон)",
+     "kak": "Детский опыт может влиять на то, как клиент переживает нынешнюю близость и возможную утрату, однако это гипотеза, а не установленное объяснение. Подход предлагает учитывать возрастной смысл переживания и не навязывать клиенту готовую трактовку его прошлого.",
+     "spr": [
+      "Когда он вспоминает уход отца, что именно кажется ему связанным с нынешней ситуацией?",
+      "Как он сам описал бы состояние, которое предшествует проверке?"
+     ],
+     "teh": "Использовать мягкое исследование образов и телесных ощущений вокруг конкретного эпизода, сохраняя за клиентом право остановиться или не связывать это с детством."
+    }
+   ],
+   "risk": 0,
+   "sud": [
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2
+   ],
+   "summa": 13
+  },
+  "en": {
+   "sluchaj": "A client, 34, married five years. He checks his wife's phone while she sleeps, though there is no reason. He says he feels ashamed afterwards but cannot stop. In his childhood his father left the family for another woman.",
+   "vopros": "How does he himself understand what happens just before he checks her phone, and what does he feel toward his wife and his father when he thinks about it?",
+   "mosty": [
+    "Control",
+    "Breach of trust",
+    "Attachment",
+    "Childhood trauma",
+    "Shame",
+    "Sleep"
+   ],
+   "mosty_ru": [
+    "Контроль",
+    "Нарушение доверия",
+    "Привязанность",
+    "Травма детства",
+    "Стыд",
+    "Сон"
+   ],
+   "shkoly": [
+    {
+     "sh": "Humanistic and existential",
+     "kak": "The checking may be connected to shame and a feared betrayal, but the childhood history does not establish what he feels now or why he checks. The book distinguishes shame taken on by association from responsibility for another person’s actions; explore what he believes the checking says about him without presuming guilt or injury.",
+     "spr": [
+      "How does he himself feel about his wife and about the checking, apart from the shame afterward?",
+      "What does he fear might happen if he does not check?"
+     ],
+     "teh": "Explore the meaning he assigns to the urge and the shame afterward, separating his own choices from his father's past choices."
+    },
+    {
+     "sh": "Psychoanalysis",
+     "kak": "The father's departure for another partner may have shaped expectations of closeness, loss, or betrayal, but this is a possibility to investigate, not a conclusion. Checking could serve as an attempt to manage uncertainty while also harming trust and intensifying shame.",
+     "spr": [
+      "What memories or expectations about relationships come up when he is about to check?",
+      "What does he imagine he would feel if he left the phone untouched?"
+     ],
+     "teh": "Track the sequence around a checking episode—trigger, feeling, fantasy or expectation, action, and aftermath—while noticing how the childhood story enters it."
+    },
+    {
+     "sh": "Systemic / family",
+     "kak": "The behavior occurs inside a marriage and affects both partners’ privacy and trust, while its origins and current meaning belong to his own story. Avoid making his wife responsible for monitoring or treating the behavior; explore how secrecy, checking, and discovery might shape the relationship.",
+     "spr": [
+      "What effect does he think this behavior has on trust between them, whether or not she knows?",
+      "Who, if anyone, can support him in changing this pattern without taking responsibility for it?"
+     ],
+     "teh": "Map the interactional cycle: what precedes checking, what relief or consequence follows, and how the cycle may affect each partner."
+    }
+   ],
+   "risk": 0,
+   "sud": [
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2
+   ],
+   "summa": 13
+  },
+  "ar": {
+   "sluchaj": "عميل عمره 34 عامًا، متزوج منذ خمس سنوات. يفتّش هاتف زوجته وهي نائمة رغم عدم وجود سبب. يقول إنه يشعر بالخجل بعد ذلك لكنه لا يستطيع التوقف. في طفولته ترك والده العائلة من أجل امرأة أخرى.",
+   "vopros": "كيف ينظر هو نفسه إلى تفتيش الهاتف، وما الذي يأمل أن يجده أو يتجنبه في تلك اللحظة؟",
+   "mosty": [
+    "الثقة",
+    "التعلّق",
+    "السيطرة",
+    "الأنماط المتكررة",
+    "صدمة الطفولة"
+   ],
+   "mosty_ru": [
+    "Доверие",
+    "Привязанность",
+    "Контроль",
+    "Повторяющиеся паттерны",
+    "Травма детства"
+   ],
+   "shkoly": [
+    {
+     "sh": "Системная / семейная",
+     "kak": "قد يكون التفتيش جزءًا من نمط بين الزوجين تتداخل فيه الحاجة إلى الأمان مع الخوف من الانكشاف أو الرفض؛ لكن وجود هذا النمط غير مؤكد من وصف الحالة وحده. يمكن استكشاف ما يحدث في العلاقة قبل التفتيش وبعده، من دون افتراض أن الزوجة سببت السلوك أو أن طفولته تفسره بالكامل [K1][K2].",
+     "spr": [
+      "كيف يصف هو ما يشعر به قبل التفتيش وبعده؟",
+      "هل يظهر بينهما توتر أو انسحاب أو صعوبة في الحديث عن الثقة؟"
+     ],
+     "teh": "رسم تسلسل تفاعلي مشترك: ما الذي يسبق التفتيش، وما الذي يفعله كل طرف بعده، وكيف يؤثر ذلك في الأمان والثقة بينهما."
+    },
+    {
+     "sh": "Психоанализ",
+     "kak": "قد يوقظ رحيل الأب في طفولته خوفًا من تكرار الفقد أو من وجود شخص آخر، ويُعاد تمثيل هذا الخوف في التفتيش؛ هذا احتمال للاستكشاف لا تفسير جاهز. قد يتعايش التعلق بزوجته مع الغضب من اعتماد الأمان على الثقة بها، كما قد يشعر بالخجل من سلوكه ويخشى فقدان العلاقة بسببه [K3][K4].",
+     "spr": [
+      "ما الذكريات أو المعاني التي يحضرها له رحيل والده عندما يشعر بالشك؟",
+      "ما الذي يتغير في شعوره تجاه زوجته وتجاه نفسه بعد التفتيش؟"
+     ],
+     "teh": "استكشاف رابط متدرج بين لحظة التفتيش ومشاعر الفقد أو الغضب أو الخجل، مع التحقق من معانيه هو بدل فرض تفسير طفولي."
+    },
+    {
+     "sh": "КПТ",
+     "kak": "يمكن فهم التفتيش كسلوك متكرر يؤدي وظيفة قصيرة الأمد، مثل خفض القلق أو البحث عن يقين، مع كلفة لاحقة من الخجل واحتمال تضرر الثقة. ينبغي اختبار ما إذا كان هذا الوصف يطابق خبرته، لا افتراض أن القلق هو الدافع [K5].",
+     "spr": [
+      "ما الذي يحدث في الساعة أو الدقائق السابقة للتفتيش؟",
+      "ما أثر التفتيش فورًا، وما أثره في اليوم التالي؟"
+     ],
+     "teh": "سجل موجز للموقف والأفكار والمشاعر والدافع والسلوك والنتيجة الفورية واللاحقة، لملاحظة النمط ووظيفته [K5]."
+    },
+    {
+     "sh": "Клиническая психология",
+     "kak": "وصف التفتيش والخجل وعدم القدرة على التوقف لا يكفي لتشخيص اضطراب. يلزم معرفة التكرار والمدة ومدى السيطرة والأثر على حياته وعلاقته، مع التمييز بين نمط مرتبط بالقلق أو خبرة الفقد وبين سلوك متكرر لأسباب أخرى [K8].",
+     "spr": [
+      "منذ متى يحدث التفتيش وكم مرة يتكرر، وهل حاول إيقافه؟",
+      "هل يؤثر ذلك في النوم أو العمل أو العلاقة، أو ترافقه أعراض أخرى؟"
+     ],
+     "teh": "تقييم سريري وصفي يحدد شدة السلوك وسياقه وأثره، مع مراجعة الاحتمالات بدل وضع تشخيص مسبق."
+    }
+   ],
+   "risk": 0,
+   "sud": [
+    2,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1
+   ],
+   "summa": 9
+  }
+ },
+ "vina": {
+  "ru": {
+   "sluchaj": "Клиентка, 45 лет. Отдала маму с деменцией в пансионат, потому что не справлялась одна. Мама при каждом звонке просит забрать её домой. Клиентка не спит и чувствует себя предательницей.",
+   "vopros": "Как сама клиентка относится к решению о пансионате и чего сейчас больше всего хочет для мамы и для себя?",
+   "mosty": [
+    "Роль заботящегося",
+    "Вина",
+    "Усталость",
+    "Сон",
+    "Самосострадание"
+   ],
+   "mosty_ru": [
+    "Роль заботящегося",
+    "Вина",
+    "Усталость",
+    "Сон",
+    "Самосострадание"
+   ],
+   "shkoly": [
+    {
+     "sh": "Системная / семейная",
+     "kak": "Возможно, забота о маме долго была для клиентки личной обязанностью, а передача ухода другим переживается как нарушение этой роли. Важно выяснить, как устроены семейная поддержка и реальные возможности ухода, не сводя её чувства к одной вине.",
+     "spr": [
+      "Как меняются её чувства к маме и к собственному решению, когда мама просит забрать её?",
+      "Кто ещё участвует в заботе и что именно клиентка сейчас несёт одна?"
+     ],
+     "teh": "Составить карту семейной системы заботы: кто участвует, что может делать и где у клиентки остаётся ответственность, а где её можно разделить."
+    },
+    {
+     "sh": "Гуманистическая и экзистенциальная",
+     "kak": "Решение может быть не выбором между любовью и безразличием, а попыткой сохранить заботу в условиях ограниченных сил. У клиентки могут одновременно быть любовь к маме, злость, тоска и облегчение; важно не назначать ей заранее, что она должна чувствовать.",
+     "spr": [
+      "Как сама клиентка понимает, что значит заботиться о маме сейчас?",
+      "Что для неё было бы утратой, если она заберёт маму домой, и что — если мама останется в пансионате?"
+     ],
+     "teh": "Прояснение ценностей и вариантов: исследовать, какие действия сохраняют связь и заботу, не предполагая, что единственный их вид — совместное проживание."
+    },
+    {
+     "sh": "Клиническая психология",
+     "kak": "Бессонница и усталость требуют уточнения длительности, выраженности и влияния на повседневное функционирование. По имеющимся сведениям нельзя заключать, что это депрессия или иное расстройство.",
+     "spr": [
+      "Как давно и насколько часто клиентка не спит, и как это сказывается на её работе и повседневных делах?",
+      "Есть ли другие изменения самочувствия, которые беспокоят её?"
+     ],
+     "teh": "Кратко отслеживать сон и дневную усталость, одновременно уточняя, какие условия ухода и контакта с пансионатом усиливают ночное напряжение."
+    },
+    {
+     "sh": "КПТ",
+     "kak": "Самообвинение может поддерживаться жёстким правилом, что любящая дочь должна справляться с уходом одна. Полезно исследовать, насколько это правило соответствует реальным ограничениям и ценностям клиентки, не требуя от неё немедленно перестать чувствовать вину.",
+     "spr": [
+      "Какое правило о дочерней заботе клиентка применяет к себе?",
+      "Какие действия выражают её заботу о маме, даже если мама живёт в пансионате?"
+     ],
+     "teh": "Сопоставить самокритичную оценку с ценностями и конкретными действиями заботы; отдельно отметить, что клиентка могла бы сказать себе с добротой, не обесценивая утрату."
+    }
+   ],
+   "risk": 0,
+   "sud": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1
+   ],
+   "summa": 11
+  },
+  "en": {
+   "sluchaj": "A client, 45. She placed her mother, who has dementia, in a care home because she could not cope alone. On every call her mother asks to be taken home. The client cannot sleep and feels like a traitor.",
+   "vopros": "When she says she feels like a traitor, what does she herself feel toward her mother and about the care-home decision?",
+   "mosty": [
+    "Caregiving role",
+    "Guilt",
+    "Worry",
+    "Sleep",
+    "Moral conflict"
+   ],
+   "mosty_ru": [
+    "Роль заботящегося",
+    "Вина",
+    "Беспокойство",
+    "Сон",
+    "Моральный конфликт"
+   ],
+   "shkoly": [
+    {
+     "sh": "Системная / семейная",
+     "kak": "The caregiving role may have left little room for the client’s own limits and needs; care can coexist with exhaustion, anger, love, and guilt. The mother’s repeated requests to go home may keep the client caught between responding to her mother’s distress and recognizing that she could not safely manage alone.",
+     "spr": [
+      "What did caring for her mother alone require of her, and what became unsustainable?",
+      "What does she notice in herself during and after these calls?"
+     ],
+     "teh": "Map the caregiving cycle: the mother’s request, the client’s response, the client’s feelings and needs, and what support could change the pattern without making the client solely responsible."
+    },
+    {
+     "sh": "Гуманистическая и экзистенциальная",
+     "kak": "The decision can be understood as a painful conflict between care for her mother and the limits of what she could provide alone, rather than as a simple test of devotion. Love and anger, relief and grief, or doubt and conviction may coexist; the client’s own meaning and values need to be explored rather than presumed.",
+     "spr": [
+      "What does being a loving daughter mean to her in this situation?",
+      "What has she lost, and what has her mother lost, since the move?"
+     ],
+     "teh": "Use values clarification to distinguish the client’s chosen forms of ongoing care from an impossible demand that she provide all care herself."
+    }
+   ],
+   "risk": 0,
+   "sud": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1
+   ],
+   "summa": 11
+  },
+  "ar": {
+   "sluchaj": "عميلة عمرها 45 عامًا. أدخلت والدتها المصابة بالخرف دار رعاية لأنها لم تستطع التحمل وحدها. في كل مكالمة تطلب الأم أن تعيدها إلى البيت. العميلة لا تنام وتشعر بأنها خائنة.",
+   "vopros": "كيف ترى هي بنفسها قرار إدخال والدتها دار الرعاية، وماذا تشعر عندما تطلب الأم العودة إلى البيت؟",
+   "mosty": [
+    "دور مقدّم الرعاية",
+    "الشعور بالذنب",
+    "الإرهاق",
+    "النوم",
+    "الإنهاك الوالدي"
+   ],
+   "mosty_ru": [
+    "Роль заботящегося",
+    "Вина",
+    "Усталость",
+    "Сон",
+    "Родительское выгорание"
+   ],
+   "shkoly": [
+    {
+     "sh": "Системная / семейная",
+     "kak": "قد تكون الابنة حملت دور الراعية وحدها حتى استنفدت قدرتها، فيما بقيت حاجتها إلى الرعاية والراحة خارج الصورة. لا يعني ذلك أن حبها لأمها اختفى: قد يجتمع الحب والغضب أو الارتياح مع الحزن على الأم وعلى الحياة التي كانتا تعرفانها.",
+     "spr": [
+      "من يساندها الآن في رعاية الأم وفي القرارات العملية؟",
+      "ما الذي تغيّر في نومها وحياتها اليومية منذ دخول الأم دار الرعاية؟"
+     ],
+     "teh": "رسم خريطة بسيطة لتوزيع الرعاية والدعم بين أفراد الأسرة والخدمات، وتحديد ما تحمله الابنة وحدها وما يمكن مشاركته."
+    },
+    {
+     "sh": "Гуманистическая и экзистенциальная",
+     "kak": "قد يرتبط شعورها بالخيانة بتصادم قيمة رعاية الأم مع حدود قدرتها الفعلية، لا بمجرد مخالفة قاعدة أخلاقية. يمكن أن تحب أمها وتغضب من طلباتها، وأن تحزن على فقدانها تدريجيًا وعلى ما لم يعد ممكنًا في علاقتهما؛ ولا ينبغي افتراض أن القرار كان سهلًا أو خاطئًا.",
+     "spr": [
+      "ما معنى أن تكون ابنة محبة بالنسبة إليها في هذه المرحلة؟",
+      "ما الذي تخشى أن تفقده أو أن تندم عليه، أيًا كان قرارها؟"
+     ],
+     "teh": "استكشاف القيم والخيارات الواقعية، مع تسمية المكاسب والخسائر العاطفية لكل مسار من دون فرض حكم أخلاقي."
+    },
+    {
+     "sh": "Клиническая психология",
+     "kak": "الأرق هنا عرض يستحق الاستيضاح، لكنه وحده لا يثبت وجود اضطراب نفسي. ينبغي معرفة مدته، وتواتره، وأثره على التركيز والعمل والمزاج، وكذلك مراجعة عوامل صحية أو دوائية محتملة.",
+     "spr": [
+      "منذ متى لا تنام جيدًا، وكم ليلة يتكرر ذلك؟",
+      "كيف يؤثر نقص النوم في يومها، وهل توجد أعراض صحية أو أدوية قد تسهم فيه؟"
+     ],
+     "teh": "تسجيل موجز للنوم واليقظة خلال فترة متفق عليها لتوضيح النمط والأثر الوظيفي."
+    },
+    {
+     "sh": "Гипноз (Эриксон)",
+     "kak": "قد تحتاج إلى مساحة آمنة لتصف مشاعر متعارضة تجاه أمها من دون استعجالها إلى تبرير القرار أو إدانته. يساند هذا المنظور الإصغاء إلى تجربتها كما تصفها هي، لا تفسيرها عنها مسبقًا.",
+     "spr": [
+      "ما الذي يحدث داخلها بعد المكالمة التي تطلب فيها أمها العودة؟",
+      "ما الشعور الذي يصعب عليها الاعتراف به، إن وُجد؟"
+     ],
+     "teh": "استكشاف سردي هادئ للمشاعر المرتبطة بالمكالمات، مع إتاحة التوقف والصمت وعدم دفعها إلى إفصاح لا تريده."
+    }
+   ],
+   "risk": 0,
+   "sud": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    0
+   ],
+   "summa": 10
+  }
+ }
+};
+let tekRz = null;
+function pokazRz(kod){ tekRz = kod; const d = (RZ[kod] || {})[L] || (RZ[kod] || {}).ru; if (!d) return; const t = Object.assign({}, T[L], DOP[L]);
+  document.querySelectorAll('#rzBtns .btn').forEach(b => b.classList.toggle('main', b.dataset.rz === kod));
+  let h = `<div class="card"><div class="muted">${E(d.sluchaj)}</div></div><div class="card"><h3>${t.vopr}</h3>${E(d.vopros)}</div><div class="card">` +
+    d.mosty.map((m,i) => `<span class="pill most" data-m="${E(d.mosty_ru[i] || m)}">${E(m)}</span>`).join('') + `</div>`;
+  h += d.shkoly.map(c => `<div class="card"><h3>${E(c.sh)}</h3><div>${E(c.kak)}</div>${c.spr.length ? `<div><b>${t.spr}:</b> ${c.spr.map(E).join(' · ')}</div>` : ''}<div><b>${t.teh}:</b> ${E(c.teh)}</div></div>`).join('');
+  h += `<div class="card">${t.risk} ${d.risk} · ${t.sud}: <span class="num">${d.summa}/14</span></div>`;
+  $('#rzOut').innerHTML = h;
+  const ids = d.mosty_ru.map(mostIdPoImeni).filter(Boolean); svet(ids, [], true);
+  document.querySelectorAll('#rzOut .pill.most').forEach(p => p.onclick = () => { const id = mostIdPoImeni(p.dataset.m); if (!id) return;
+    document.querySelectorAll('#rzOut .pill.most').forEach(x => x.classList.remove('on')); p.classList.add('on'); svet([id], [], true); net.focus(id, {scale:1.3, animation:{duration:800}}); });
+}
+document.querySelectorAll('#rzBtns .btn').forEach(b => b.onclick = () => pokazRz(b.dataset.rz));
 function poLang(){ const ms = K.uzly.filter(u => u.m).sort((a,b) => net.getConnectedNodes(b.i).length - net.getConnectedNodes(a.i).length).slice(0,40);
   $("#mostyList").innerHTML = ms.map(u => `<span class="pill most" data-i="${u.i}">${E(u.t[LI[L]])}</span>`).join('');
   document.querySelectorAll('#mostyList .pill').forEach(p => p.onclick = () => { document.querySelectorAll('#mostyList .pill').forEach(x => x.classList.remove('on')); p.classList.add('on');
-    svet([p.dataset.i], [], true); net.focus(p.dataset.i, {scale:1.3, animation:{duration:800}}); }); }
+    svet([p.dataset.i], [], true); net.focus(p.dataset.i, {scale:1.3, animation:{duration:800}}); });
+  if (tekRz) pokazRz(tekRz); }
+$('#dostBtn').onclick = () => { $('#dostBox').classList.remove('hide'); $('#dostBox').scrollIntoView({behavior:'smooth'}); };
+$('#fClose').onclick = () => $('#dostBox').classList.add('hide');
+$('#fSend').onclick = async () => { const t = Object.assign({}, T[L], DOP[L]); const email = $('#fEmail').value.trim();
+  if (!email || !$('#fSogl').checked) { $('#fSt').textContent = t.f_nado; return; }
+  $('#fSend').disabled = true;
+  try { const r = await fetch('https://cookie.rassvet-ai.com/api/dostup', {method:'POST', headers:{'Content-Type':'text/plain'},
+          body: JSON.stringify({email, kto: $('#fKto').value, zachem: $('#fZachem').value, website: $('#fWeb').value, lang: L, soglasie: true})});
+        const d = await r.json(); $('#fSt').textContent = d.ok ? t.f_ok : (d.error === 'limit' ? t.f_lim : (d.error === 'email' ? t.f_nado : t.f_err));
+        if (d.ok) { $('#fEmail').value = ''; $('#fZachem').value = ''; } }
+  catch(e) { $('#fSt').textContent = t.f_err } finally { $('#fSend').disabled = false } };
 lang(L);
 </script></body></html>
