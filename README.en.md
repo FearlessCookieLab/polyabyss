@@ -1,15 +1,15 @@
-# Polyabyss — a council of psychology schools
+# Polyabyss — a synthetic brain of psychology
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25741084.svg)](https://doi.org/10.5281/zenodo.25741084)
 
 [Русский](README.md) · **Open the universe in your browser:** https://fearlesscookielab.github.io/polyabyss/ · [Hugging Face](https://huggingface.co/spaces/FearlessCookie/polyabyss)
 
-Polyabyss ("many-faced abyss") looks at one case through ten schools of psychology at once and grounds every view in books and open research rather than a model's general knowledge.
+Polyabyss is a **synthetic brain of psychology**: a knowledge base for companies, built on more than 4,000 psychology books and live research, growing every night. It is not a chatbot — companies query it **by key**. Ten schools of psychology and the bridges between them live inside it. Below is the open showcase: a small slice of it.
 
-Two doors into one map:
+How companies use it:
 
-1. **Psychologist's assistant.** A practitioner describes a case (typed or dictated). The council answers: the key question about the client, how each school sees it and what to ask, a technique, when to refer to a doctor, what research predicts (outcome figures with links), where the schools disagree, and a safety scale. A judge scores the answer on 7 items, and the practitioner scores it blind, so the system learns from the professional.
-2. **Auditing mental-health AI bots.** A company brings its bot's answer; the map shows which schools and risks the bot missed and how to answer better.
+1. **Knowledge by key.** A company's own AI system or team queries the brain by key and gets psychology with the source for every point.
+2. **Growing every night.** New research is added every night, so the knowledge stays current.
 
 ![Knowledge universe](img/universe_en.png)
 
@@ -37,7 +37,7 @@ The method builds on the open study [Human Dilemma Test](https://github.com/Fear
 
 ## Full version
 
-The case council, bot auditing and key-based access to the map for your own systems run in the private version. For clinics, services and teams building mental-health AI assistants: write via this repository's [Issues](https://github.com/FearlessCookieLab/polyabyss/issues).
+The full brain is available to companies by key. For clinics, services and teams building products for mental health: write via this repository's [Issues](https://github.com/FearlessCookieLab/polyabyss/issues).
 
 ## How to cite
 
