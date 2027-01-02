@@ -711,7 +711,7 @@ function poLang(){ const ms = K.uzly.filter(u => u.m).sort((a,b) => net.getConne
 const NASH = /(^|\.)fearlesscookielab\.github\.io$|(^|\.)cookie\.rassvet-ai\.com$/.test(location.hostname);   // заявки принимаются только с наших адресов
 $('#dostBtn').onclick = () => { if (!NASH) { window.open('https://fearlesscookielab.github.io/polyabyss/#dostup', '_blank', 'noopener'); return; }
   $('#dostBox').classList.remove('hide'); $('#dostBox').scrollIntoView({behavior:'smooth'}); };
-if (location.hash === '#dostup' && NASH) setTimeout(() => $('#dostBtn').click(), 400);
+if (location.hash === '#dostup' && NASH) { setTimeout(() => $('#dostBtn').click(), 400); [1300, 2400].forEach(ms => setTimeout(() => { if (!$('#dostBox').classList.contains('hide')) $('#dostBox').scrollIntoView({block:'start'}); }, ms)); }   // на телефоне форма ниже первого экрана: докручиваем к ней после отрисовки карты
 $('#fClose').onclick = () => $('#dostBox').classList.add('hide');
 $('#fSend').onclick = async () => { const t = Object.assign({}, T[L], DOP[L]); const email = $('#fEmail').value.trim();
   if (!email || !$('#fSogl').checked) { $('#fSt').textContent = t.f_nado; return; }
