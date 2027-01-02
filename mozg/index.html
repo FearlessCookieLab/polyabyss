@@ -42,7 +42,7 @@ textarea,select{width:100%;background:var(--card);color:var(--text);border:1px s
 .score td{padding:6px;border-top:1px solid var(--line)}.score td.n{text-align:center;width:70px}
 footer a{color:var(--muted)}footer a:hover{color:var(--gold)}footer{padding:26px 0;color:var(--muted);font-size:16px;border-top:1px solid var(--line)}
 div.vis-tooltip{background:#0c1730!important;color:#e8eef8!important;border:1px solid #2c4170!important;border-radius:8px!important;font:16px "Segoe UI",Arial!important;padding:6px 9px!important}
-@media (max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero h1{font-size:36px}#mozg{height:380px}.grid3,.steps,.two,.tri{grid-template-columns:1fr}}
+@media (max-width:700px){nav .wrap{flex-wrap:wrap;height:auto;padding:8px 12px;gap:6px;overflow:visible;white-space:normal}.logo{flex-basis:100%;margin:0 0 2px}nav a.l{font-size:14.5px;padding:6px 11px}.lang{margin-inline-start:auto}.lang button{font-size:14px;padding:5px 10px}}@media (max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero h1{font-size:36px}#mozg{height:380px}.grid3,.steps,.two,.tri{grid-template-columns:1fr}}
 
 .primer{background:var(--card);border:1.5px solid var(--gold);border-radius:16px;padding:18px 20px;max-width:600px}
 .pr_l{color:var(--gold);font-weight:600;font-size:16px}.pr_q{color:#fff;font-size:18px;font-style:italic;margin:6px 0 14px;line-height:1.5}
@@ -150,10 +150,10 @@ html[dir=rtl] .tz i{transform:scaleX(-1)}
 </div>
 <h2 style="margin-top:30px" data-t="e2_h1"></h2><pre class="kod"><span class="kc"># Python</span>
 import requests
-r = requests.post("https://АДРЕС_ИЗ_ПИСЬМА_С_КЛЮЧОМ/paket",
-    headers={"X-Lens-Key": "lm_…ваш ключ"},
-    json={"text": vopros, "country": "AE"})
-podskazka = r.json()  <span class="kc"># добавьте в промпт своего бота</span></pre>
+r = requests.post("https://API_ADDRESS_FROM_YOUR_KEY_EMAIL/paket",
+    headers={"X-Lens-Key": "lm_your_key"},
+    json={"text": message, "country": "AE"})
+hint = r.json()  <span class="kc"># add it to your bot's prompt</span></pre>
 <div style="height:22px"></div>
 <div class="two"><div class="card"><h3 data-t="kab"></h3><div style="margin:8px 0"><span data-t="vash"></span> <span class="mono">lm_••••••••3f9a</span></div><div data-t="isp"></div><div class="bar"><i></i></div>
 </div>

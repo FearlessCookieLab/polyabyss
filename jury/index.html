@@ -61,7 +61,7 @@ input,select,textarea{font:inherit;background:#0d1933;color:var(--text);border:1
 const LOCAL = ["127.0.0.1","localhost"].includes(location.hostname);
 const API = LOCAL ? "/zhyuri" : "https://cookie.rassvet-ai.com/api/polyabyss/jury";
 const PRIMER = "https://fearlesscookielab.github.io/polyabyss/mozg/?lang=en";
-const STRANY = [["AE","United Arab Emirates"],["SA","Saudi Arabia"],["QA","Qatar"],["KW","Kuwait"],["BH","Bahrain"],["OM","Oman"],["EG","Egypt"],["JO","Jordan"],["LB","Lebanon"],["IL","Israel"],["GB","United Kingdom"],["US","United States"],["PL","Poland"],["UA","Ukraine"],["KZ","Kazakhstan"],["RU","Russia"],["","Another country"]];
+const STRANY = [["AE","United Arab Emirates"],["SA","Saudi Arabia"],["QA","Qatar"],["KW","Kuwait"],["BH","Bahrain"],["OM","Oman"],["JO","Jordan"],["LB","Lebanon"],["IL","Israel"],["GB","United Kingdom"],["US","United States"],["PL","Poland"],["UA","Ukraine"],["KZ","Kazakhstan"],["RU","Russia"],["","Another country"]];
 const ZONY = {AE:"Asia/Dubai",SA:"Asia/Riyadh",QA:"Asia/Qatar",KW:"Asia/Kuwait",BH:"Asia/Bahrain",OM:"Asia/Muscat",EG:"Africa/Cairo",JO:"Asia/Amman",LB:"Asia/Beirut",IL:"Asia/Jerusalem",GB:"Europe/London",US:"America/New_York",PL:"Europe/Warsaw",UA:"Europe/Kyiv",KZ:"Asia/Almaty",RU:"Europe/Moscow"};
 function vremya(k){ try { return new Date().toLocaleTimeString("en-GB", {timeZone: ZONY[k], hour:"2-digit", minute:"2-digit"}) } catch(e) { return "" } }
 const SIT = [
