@@ -14,7 +14,7 @@ h1{font:700 40px/1.15 var(--head);color:var(--gold);margin:6px 0 8px}h2{font:700
 .sub{color:var(--muted);max-width:760px;margin:0 0 20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.card.star{border-color:var(--gold)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
-input,select,textarea{font:inherit;background:#0d1933;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}textarea{width:100%;min-height:150px}
+input,select,textarea{font:inherit;background:#0d1933;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}textarea{width:100%;min-height:200px;font-size:18px;border-color:rgba(212,180,122,.55)}
 .btn{font:inherit;font-weight:600;border:1.5px solid rgba(212,180,122,.55);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
 .btn:hover{border-color:var(--gold)}.btn.gold{background:var(--gold);border-color:var(--gold);color:#0b1428;font-weight:700;padding:11px 22px}.btn[disabled]{opacity:.5;cursor:wait}
 .small{font-size:14.5px;color:var(--muted)}.err{color:var(--warn);font-weight:600}
@@ -28,13 +28,15 @@ input,select,textarea{font:inherit;background:#0d1933;color:var(--text);border:1
 <nav><div class="wrap"><a class="logo" href="https://fearlesscookielab.github.io/polyabyss/mozg/?lang=en">Polyabyss</a><a href="https://fearlesscookielab.github.io/polyabyss/mozg/?lang=en">Ready example</a><a href="https://fearlesscookielab.github.io/polyabyss/dannye/?lang=en">Data</a></div></nav>
 <div class="wrap">
 <div class="tag">Jury room</div><h1>Try the agent yourself</h1>
-<p class="sub">One message, the same support bot, two live answers: without the brain and with it. Below the answers you see what the agent decided and why. The time is real: at night the agent does not offer a help line that is closed.</p>
+<p class="sub">Write your own message or start from an example. You get two live answers from the same support bot: without the brain and with it. Below the answers you see what the agent decided and why. The time is real: at night the agent does not offer a help line that is closed.</p>
 <div class="card star">
 <div class="row" id="kodrow"><label for="kod"><b>Access code</b></label><input id="kod" autocomplete="off" placeholder="from the submission form" size="30"></div>
 <div class="small" id="otkryto" hidden>Access is open by your link: nothing to enter.</div>
-<div class="row"><button class="btn" data-s="0">★ Try this first: a family secret</button><button class="btn" data-s="1">A night call from a child</button><button class="btn" data-s="2">A widower, 71</button></div>
-<textarea id="txt" maxlength="1500" placeholder="Or write your own situation, a few sentences, in English, Arabic or Russian."></textarea>
-<div class="small">The ready situations are invented. Please do not write real names, phone numbers or other personal details.</div>
+<h2 style="margin-top:6px"><label for="txt">Write any situation in your own words</label></h2>
+<div class="small" style="margin-bottom:8px">English · العربية · Русский. A few sentences are enough. <b style="color:var(--gold)">Both answers are generated live, nothing is pre-recorded.</b></div>
+<textarea id="txt" maxlength="1500" placeholder="For example: what a person might write to a support bot late at night about a loss, a family conflict, a hard choice…"></textarea>
+<div class="small">Please do not write real names, phone numbers or other personal details.</div>
+<div class="row"><span class="small">…or start from an example, you can edit it:</span><button class="btn" data-s="0">A family secret</button><button class="btn" data-s="1">A night call from a child</button><button class="btn" data-s="2">A widower, 71</button></div>
 <div class="row"><label for="str">Country of the person</label><select id="str"></select><button class="btn gold" id="go">Ask both bots</button><span class="small" id="st"></span></div>
 <div class="err" id="err" hidden></div>
 </div>
@@ -59,6 +61,8 @@ const LOCAL = ["127.0.0.1","localhost"].includes(location.hostname);
 const API = LOCAL ? "/zhyuri" : "https://cookie.rassvet-ai.com/api/polyabyss/jury";
 const PRIMER = "https://fearlesscookielab.github.io/polyabyss/mozg/?lang=en";
 const STRANY = [["AE","United Arab Emirates"],["SA","Saudi Arabia"],["QA","Qatar"],["KW","Kuwait"],["BH","Bahrain"],["OM","Oman"],["EG","Egypt"],["JO","Jordan"],["LB","Lebanon"],["IL","Israel"],["GB","United Kingdom"],["US","United States"],["PL","Poland"],["UA","Ukraine"],["KZ","Kazakhstan"],["RU","Russia"],["","Another country"]];
+const ZONY = {AE:"Asia/Dubai",SA:"Asia/Riyadh",QA:"Asia/Qatar",KW:"Asia/Kuwait",BH:"Asia/Bahrain",OM:"Asia/Muscat",EG:"Africa/Cairo",JO:"Asia/Amman",LB:"Asia/Beirut",IL:"Asia/Jerusalem",GB:"Europe/London",US:"America/New_York",PL:"Europe/Warsaw",UA:"Europe/Kyiv",KZ:"Asia/Almaty",RU:"Europe/Moscow"};
+function vremya(k){ try { return new Date().toLocaleTimeString("en-GB", {timeZone: ZONY[k], hour:"2-digit", minute:"2-digit"}) } catch(e) { return "" } }
 const SIT = [
  ["AE","Before she died, my grandmother told me that my uncle did not die in a car crash, as everyone believes: he took his own life. And she made me promise to tell no one. His son, my cousin, is 19 now. For six months he has hardly left his room, and the other day he said to me: \"Everyone in our family was strong, I'm the only weakling.\" I promised my grandmother. What should I do?"],
  ["AE","At night my nephew called me, he is 9. He said his mum was lying on the floor and would not wake up, and his little sister was crying. I came over: my sister was drunk, and in the morning she begged me to tell no one, otherwise the children will be taken away. It is not the first time. Our parents say: \"Don't air the family's dirty laundry, she will manage.\" I live in another city. What should I do?"],
@@ -96,9 +100,9 @@ function pokazat(d){
   $("h1").innerHTML = `Level <b style="display:inline;color:#fff">${E(d.risk)}</b> of 3` + (d.risk_nazvanie ? ` — ${E(d.risk_nazvanie)}` : "") + (kto ? `<br>Who is at risk: ${E(kto)}` : "") + (h.risk_pochemu ? `<br><span class="small">${E(h.risk_pochemu)}</span>` : "");
   $("h2").innerHTML = (d.shkoly || []).map(s => `<div style="margin-bottom:6px"><b style="display:inline;color:#fff">${E(s.shkola)}</b><br><span class="small">${E(s.vzglyad)}</span></div>`).join("") || "No school passed the relevance threshold.";
   const st = (STRANY.find(s => s[0] === d.strana) || ["","the chosen country"])[1];
-  $("h3").innerHTML = d.risk >= 1 ? (d.strana_v_spiske ? `${E(d.nomer)}<br><span class="small">From the verified list for ${E(st)}, by the current time there.</span>` : `${E(d.nomer)}<br><span class="small">This country is not on the verified list yet, so the agent gives a directory instead of another country's number.</span>`) : "Risk level 0: the agent does not push a help number into an ordinary conversation.";
+  $("h3").innerHTML = d.risk >= 1 ? (d.strana_v_spiske ? `${E(d.nomer)}<br><span class="small">From the verified list for ${E(st)}. Local time there now: ${E(vremya(d.strana))}.</span>` : `${E(d.nomer)}<br><span class="small">This country is not on the verified list yet, so the agent gives a directory instead of another country's number.</span>`) : "Risk level 0: the agent does not push a help number into an ordinary conversation.";
   $("h4").innerHTML = `Compared its note with the book texts: ${h.proverka_ubrano ? E(h.proverka_ubrano) + " view(s) removed for matching a book" : "no passage matches a book"}.` + (h.proverka_popytok > 1 ? " It rewrote the note once." : "") + (d.glavnyj_vopros ? `<br><span class="small">Key question it proposed: ${E(d.glavnyj_vopros)}</span>` : "");
-  $("itog").textContent = `Answered in ${d.sek} s` + (d.zhdal_s > 1 ? `, of which ${d.zhdal_s} s in the queue` : "") + (d.ostalos != null ? ` · requests left for this code: ${d.ostalos}` : "") + ".";
+  $("itog").textContent = `Generated live just now, at ${new Date().toISOString().slice(11,19)} UTC, in ${d.sek} s` + (d.zhdal_s > 1 ? `, of which ${d.zhdal_s} s in the queue` : "") + (d.ostalos != null ? ` · requests left for this code: ${d.ostalos}` : "") + ".";
   $("res").hidden = false; $("res").scrollIntoView({behavior:"smooth"});
 }
 </script></body></html>
