@@ -79,7 +79,7 @@ function zoloto(t){ const ch = String(t ?? "").split(/(\[\[|\]\])/); const st = 
 $("str").innerHTML = STRANY.map(s => `<option value="${s[0]}">${s[1]}</option>`).join("");
 let izSsylki = ""; try { izSsylki = new URLSearchParams(location.hash.replace(/^#/, "")).get("code") || new URLSearchParams(location.search).get("code") || "" } catch(e) {}
 try { $("kod").value = izSsylki || sessionStorage.getItem("pa_jury") || "" } catch(e) { $("kod").value = izSsylki }
-if (izSsylki) { $("kodrow").hidden = true; $("otkryto").hidden = false; }
+if (izSsylki) { $("kodrow").hidden = true; $("otkryto").hidden = false; try { sessionStorage.setItem("pa_jury", izSsylki); history.replaceState(null, "", location.pathname) } catch(e) {} }   // код из ссылки не остаётся в адресной строке
 document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const s = SIT[+b.dataset.s]; $("txt").value = s[1]; $("str").value = s[0]; });
 function oshibka(t, primer){ $("err").innerHTML = E(t) + (primer ? ` <a href="${PRIMER}">Open the ready example</a>.` : ""); $("err").hidden = false; }
 $("go").onclick = async () => {
