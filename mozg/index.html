@@ -57,7 +57,6 @@ div.vis-tooltip{background:#0c1730!important;color:#e8eef8!important;border:1px 
 .paket{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.7}.paket b{color:var(--gold)}
 .cena{margin-top:30px;font-size:24px;font-weight:700;color:#fff}.cena span{color:var(--gold)}.dannye{color:var(--muted);font-size:16px;margin-top:6px}
 @media (max-width:900px){.two2{grid-template-columns:1fr}}
-/* 30.12: заголовки отдельным шрифтом, золотые; логотип целиком золотой; вклад мозга золотом */
 h1,h2,h3,.hero h1,.card h3{font-family:var(--head);color:var(--gold);font-weight:700;letter-spacing:.01em}
 .hero h1{font-size:58px;line-height:1.05}h2{font-size:38px}.card h3{font-size:24px}
 .logo,.logo span{font-family:var(--head);color:var(--gold);font-size:28px;letter-spacing:.02em}
@@ -196,7 +195,7 @@ const edges = new vis.DataSet(K.svyazi.map((e,i) => ({id:'e'+i, from:e[0], to:e[
 const net = window.net = new vis.Network(document.getElementById('mozg'), {nodes, edges}, {physics:{enabled:false}, layout:{improvedLayout:false},
   interaction:{hover:true, tooltipDelay:80, zoomView:true, zoomSpeed:1.8, dragView:true, hideEdgesOnDrag:true}, nodes:{scaling:{label:{drawThreshold:3, maxVisible:60}}}, edges:{smooth:false}});
 net.once('afterDrawing', () => net.fit({animation:false}));
-document.getElementById('mozg').addEventListener('wheel', e => e.preventDefault(), {passive:false});   // колесо над картой приближает, а не крутит страницу
+document.getElementById('mozg').addEventListener('wheel', e => e.preventDefault(), {passive:false});
 // подсветка только по наведению (как на витрине + имена соседей золотом), без самостоятельных вспышек
 let prev = null, zakrep = null;
 const obych = i => { const u = byI[i]; return {id:i, label: u.m ? u.t[LI[L]] : ' ', color:{background:u.c, border:u.c}, size: u.m ? 8 : Math.max(3,(u.s||10)*0.45), font: u.m ? {size:13, color:'#e8eef8', strokeWidth:3, strokeColor:'#0b1428'} : {size:0}}; };
