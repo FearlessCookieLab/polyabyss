@@ -196,7 +196,6 @@ const net = window.net = new vis.Network(document.getElementById('mozg'), {nodes
   interaction:{hover:true, tooltipDelay:80, zoomView:true, zoomSpeed:1.8, dragView:true, hideEdgesOnDrag:true}, nodes:{scaling:{label:{drawThreshold:3, maxVisible:60}}}, edges:{smooth:false}});
 net.once('afterDrawing', () => net.fit({animation:false}));
 document.getElementById('mozg').addEventListener('wheel', e => e.preventDefault(), {passive:false});
-// подсветка только по наведению (как на витрине + имена соседей золотом), без самостоятельных вспышек
 let prev = null, zakrep = null;
 const obych = i => { const u = byI[i]; return {id:i, label: u.m ? u.t[LI[L]] : ' ', color:{background:u.c, border:u.c}, size: u.m ? 8 : Math.max(3,(u.s||10)*0.45), font: u.m ? {size:13, color:'#e8eef8', strokeWidth:3, strokeColor:'#0b1428'} : {size:0}}; };
 function snyat(){ if (!prev) return; nodes.update(prev.n.map(obych)); edges.update(prev.e.map(x => ({id:x, color:{color:'rgba(140,160,210,.20)', hover:'rgba(212,180,122,.9)', highlight:'rgba(212,180,122,.9)'}, width:.6}))); prev = null; }
