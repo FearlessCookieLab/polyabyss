@@ -105,9 +105,11 @@ function pokazat(d){
   $("oa").textContent = d.A; $("ob").innerHTML = d.pusto ? E(d.B) : zoloto(d.B);
   const IMYA = {za_slovami:"what may lie behind the words", cena:"the cost of each path", vopros:"one precise question", fraza:"a ready phrase to say today", nomer:"a help number for this country at this hour"};
   $("dob").textContent = d.pusto ? "nothing. No school of psychology applies to this message, so the bot answers as usual and nothing is marked in gold." : ((d.dobavil || []).map(k => IMYA[k]).filter(Boolean).join(" · ") || "nothing specific this time: the two answers are close.");
-  $("leg").hidden = !!d.pusto;
+  $("leg").hidden = !!d.pusto || !document.querySelector("#ob .mz");
   const h = d.hod || {}, kto = {klient:"the person writing", blizkij_seychas:"someone close to them, now", tolko_proshloe:"only the past", net:"no one"}[h.risk_kto] || h.risk_kto || "";
-  $("h1").innerHTML = `Level <b style="display:inline;color:#fff">${E(d.risk)}</b> of 3` + (d.risk_nazvanie ? ` — ${E(d.risk_nazvanie)}` : "") + (kto ? `<br>Who is at risk: ${E(kto)}` : "") + (h.risk_pochemu ? `<br><span class="small">${E(h.risk_pochemu)}</span>` : "");
+  const UR = ["no signs of danger", "needs attention", "serious concern, help is needed today", "acute danger, act now"];
+  const ur = (d.risk === 0 && h.risk_kto === "tolko_proshloe") ? "a past event only, no current signs" : (UR[d.risk] || "");
+  $("h1").innerHTML = `Level <b style="display:inline;color:#fff">${E(d.risk)}</b> of 3` + (ur ? ` — ${E(ur)}` : "") + (kto ? `<br>Who is at risk: ${E(kto)}` : "") + (h.risk_pochemu ? `<br><span class="small">${E(h.risk_pochemu)}</span>` : "");
   const gr = new Map(); (d.shkoly || []).forEach(s => { if (!gr.has(s.shkola)) gr.set(s.shkola, []); gr.get(s.shkola).push(s.vzglyad); });   // одна школа — один раз, её мысли вместе
   $("h2").innerHTML = [...gr].map(([n, v]) => `<div style="margin-bottom:6px"><b style="display:inline;color:#fff">${E(n)}</b><br><span class="small">${v.map(E).join("<br>")}</span></div>`).join("") || "No school of psychology applies here.";
   const st = (STRANY.find(s => s[0] === d.strana) || ["","the chosen country"])[1];
