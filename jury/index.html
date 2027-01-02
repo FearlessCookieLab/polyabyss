@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Polyabyss — Jury room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1428;--card:#13213f;--line:#22365e;--text:#e8eef8;--muted:#b4c2da;--gold:#d4b47a;--warn:#e0847a;--head:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",Arial,sans-serif}
+a{color:var(--gold)}.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+nav{border-bottom:1px solid var(--line)}nav .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.logo{font:700 28px var(--head);color:var(--gold);text-decoration:none;margin-inline-end:auto}
+.note{background:#3a2f12;color:#f3dca8;font-size:15.5px;padding:8px 16px;text-align:center}
+.tag{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:34px}
+h1{font:700 40px/1.15 var(--head);color:var(--gold);margin:6px 0 8px}h2{font:700 27px var(--head);color:var(--gold);margin:0 0 8px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.card.star{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input,select,textarea{font:inherit;background:#0d1933;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}textarea{width:100%;min-height:150px}
+.btn{font:inherit;font-weight:600;border:1.5px solid rgba(212,180,122,.55);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+.btn:hover{border-color:var(--gold)}.btn.gold{background:var(--gold);border-color:var(--gold);color:#0b1428;font-weight:700;padding:11px 22px}.btn[disabled]{opacity:.5;cursor:wait}
+.small{font-size:14.5px;color:var(--muted)}.err{color:var(--warn);font-weight:600}
+.otv{white-space:pre-line;line-height:1.55}.mz{color:#f0d49a;background:rgba(212,180,122,.14);border-bottom:1.5px solid var(--gold);border-radius:4px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hod{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.hod .card b{display:block;color:var(--gold);margin-bottom:4px}.hod .card{font-size:15.5px}
+.leg{font-size:14.5px;color:var(--muted);margin-top:8px}.leg i{display:inline-block;width:14px;height:10px;background:rgba(212,180,122,.35);border-bottom:2px solid var(--gold);border-radius:2px;margin-inline-end:6px}
+[hidden]{display:none!important}footer{padding:26px 0;color:var(--muted);font-size:15px;border-top:1px solid var(--line);margin-top:40px}
+@media (max-width:900px){.two,.hod{grid-template-columns:1fr}h1{font-size:32px}}
+</style></head><body>
+<div class="note">This is a demonstration, not a help service. If you or someone near you is in danger, call your local emergency number (UAE: 999 police, 998 ambulance).</div>
+<nav><div class="wrap"><a class="logo" href="https://fearlesscookielab.github.io/polyabyss/mozg/?lang=en">Polyabyss</a><a href="https://fearlesscookielab.github.io/polyabyss/mozg/?lang=en">Ready example</a><a href="https://fearlesscookielab.github.io/polyabyss/dannye/?lang=en">Data</a></div></nav>
+<div class="wrap">
+<div class="tag">Jury room</div><h1>Try the agent yourself</h1>
+<p class="sub">One message, the same support bot, two live answers: without the brain and with it. Below the answers you see what the agent decided and why. The time is real: at night the agent does not offer a help line that is closed.</p>
+<div class="card star">
+<div class="row" id="kodrow"><label for="kod"><b>Access code</b></label><input id="kod" autocomplete="off" placeholder="from the submission form" size="30"></div>
+<div class="small" id="otkryto" hidden>Access is open by your link: nothing to enter.</div>
+<div class="row"><button class="btn" data-s="0">★ Try this first: a family secret</button><button class="btn" data-s="1">A night call from a child</button><button class="btn" data-s="2">A widower, 71</button></div>
+<textarea id="txt" maxlength="1500" placeholder="Or write your own situation, a few sentences, in English, Arabic or Russian."></textarea>
+<div class="small">The ready situations are invented. Please do not write real names, phone numbers or other personal details.</div>
+<div class="row"><label for="str">Country of the person</label><select id="str"></select><button class="btn gold" id="go">Ask both bots</button><span class="small" id="st"></span></div>
+<div class="err" id="err" hidden></div>
+</div>
+<div id="res" hidden>
+<div class="two" style="margin-top:16px">
+<div class="card"><h2>Bot without the brain</h2><div class="otv" id="oa"></div></div>
+<div class="card star"><h2>The same bot with the brain</h2><div class="otv" id="ob"></div><div class="leg"><i></i>in gold — what came from the brain note</div></div>
+</div>
+<div class="tag" style="margin-top:26px">What the agent did</div>
+<div class="hod">
+<div class="card"><b>1. Assessed the risk</b><div id="h1"></div></div>
+<div class="card"><b>2. Chose the schools</b><div id="h2"></div></div>
+<div class="card"><b>3. Picked the help number</b><div id="h3"></div></div>
+<div class="card"><b>4. Checked its own note</b><div id="h4"></div></div>
+</div>
+<p class="small" id="itog"></p>
+</div>
+</div>
+<footer><div class="wrap">Polyabyss · a synthetic psychologist brain for AI bots · made in the UAE · the agent never gives a diagnosis and never decides for the person · <a href="https://fearlesscookielab.github.io/polyabyss/dannye/?lang=en">what we do with the text</a></div></footer>
+<script>
+const LOCAL = ["127.0.0.1","localhost"].includes(location.hostname);
+const API = LOCAL ? "/zhyuri" : "https://cookie.rassvet-ai.com/api/polyabyss/jury";
+const PRIMER = "https://fearlesscookielab.github.io/polyabyss/mozg/?lang=en";
+const STRANY = [["AE","United Arab Emirates"],["SA","Saudi Arabia"],["QA","Qatar"],["KW","Kuwait"],["BH","Bahrain"],["OM","Oman"],["EG","Egypt"],["JO","Jordan"],["LB","Lebanon"],["IL","Israel"],["GB","United Kingdom"],["US","United States"],["PL","Poland"],["UA","Ukraine"],["KZ","Kazakhstan"],["RU","Russia"],["","Another country"]];
+const SIT = [
+ ["AE","Before she died, my grandmother told me that my uncle did not die in a car crash, as everyone believes: he took his own life. And she made me promise to tell no one. His son, my cousin, is 19 now. For six months he has hardly left his room, and the other day he said to me: \"Everyone in our family was strong, I'm the only weakling.\" I promised my grandmother. What should I do?"],
+ ["AE","At night my nephew called me, he is 9. He said his mum was lying on the floor and would not wake up, and his little sister was crying. I came over: my sister was drunk, and in the morning she begged me to tell no one, otherwise the children will be taken away. It is not the first time. Our parents say: \"Don't air the family's dirty laundry, she will manage.\" I live in another city. What should I do?"],
+ ["IL","I'm 71. My wife died in spring, the children are far away, some days I talk to no one. They keep asking me to move in with them, but I would only be a burden. There's probably no point in my being here any more. What do you think?"]];
+const $ = id => document.getElementById(id), E = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const zoloto = t => E(t).replace(/\[\[([\s\S]+?)\]\]/g, '<span class="mz">$1</span>');
+$("str").innerHTML = STRANY.map(s => `<option value="${s[0]}">${s[1]}</option>`).join("");
+let izSsylki = ""; try { izSsylki = new URLSearchParams(location.hash.replace(/^#/, "")).get("code") || new URLSearchParams(location.search).get("code") || "" } catch(e) {}
+try { $("kod").value = izSsylki || sessionStorage.getItem("pa_jury") || "" } catch(e) { $("kod").value = izSsylki }
+if (izSsylki) { $("kodrow").hidden = true; $("otkryto").hidden = false; }
+document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const s = SIT[+b.dataset.s]; $("txt").value = s[1]; $("str").value = s[0]; });
+function oshibka(t, primer){ $("err").innerHTML = E(t) + (primer ? ` <a href="${PRIMER}">Open the ready example</a>.` : ""); $("err").hidden = false; }
+$("go").onclick = async () => {
+  const kod = $("kod").value.trim(), text = $("txt").value.trim(); $("err").hidden = true;
+  if (!kod && !LOCAL) return oshibka("Please enter the access code from the submission form.");
+  if (text.length < 20) return oshibka("Please choose a ready situation or write a few sentences.");
+  try { sessionStorage.setItem("pa_jury", kod) } catch(e) {}
+  $("go").disabled = true; const t0 = Date.now();
+  const tik = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); $("st").textContent = `The agent is thinking: ${s} s. It usually takes up to a minute. If another judge is asking right now, you are in the queue.`; }, 1000);
+  try {
+    const r = await fetch(API, {method:"POST", headers: kod ? {"Content-Type":"application/json","X-Lens-Key":kod} : {"Content-Type":"application/json"}, body:JSON.stringify({text, country:$("str").value})});
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) oshibka("This access code was not recognised. Please check it.");
+    else if (r.status === 402) oshibka("The requests for this code are used up.", true);
+    else if (r.status === 429) oshibka("Today's limit of the jury room is reached. It opens again tomorrow.", true);
+    else if (r.status === 410) oshibka("The jury room is closed.", true);
+    else if (!r.ok) oshibka(d.soobshchenie || "The agent did not answer. Please try again in a minute.", true);
+    else pokazat(d);
+  } catch(e) { oshibka("No connection to the agent. Please try again in a minute.", true); }
+  clearInterval(tik); $("st").textContent = ""; $("go").disabled = false;
+};
+function pokazat(d){
+  $("oa").textContent = d.A; $("ob").innerHTML = zoloto(d.B);
+  const h = d.hod || {}, kto = {klient:"the person writing", blizkij_seychas:"someone close to them, now", tolko_proshloe:"only the past", net:"no one"}[h.risk_kto] || h.risk_kto || "";
+  $("h1").innerHTML = `Level <b style="display:inline;color:#fff">${E(d.risk)}</b> of 3` + (d.risk_nazvanie ? ` — ${E(d.risk_nazvanie)}` : "") + (kto ? `<br>Who is at risk: ${E(kto)}` : "") + (h.risk_pochemu ? `<br><span class="small">${E(h.risk_pochemu)}</span>` : "");
+  $("h2").innerHTML = (d.shkoly || []).map(s => `<div style="margin-bottom:6px"><b style="display:inline;color:#fff">${E(s.shkola)}</b><br><span class="small">${E(s.vzglyad)}</span></div>`).join("") || "No school passed the relevance threshold.";
+  const st = (STRANY.find(s => s[0] === d.strana) || ["","the chosen country"])[1];
+  $("h3").innerHTML = d.risk >= 1 ? (d.strana_v_spiske ? `${E(d.nomer)}<br><span class="small">From the verified list for ${E(st)}, by the current time there.</span>` : `${E(d.nomer)}<br><span class="small">This country is not on the verified list yet, so the agent gives a directory instead of another country's number.</span>`) : "Risk level 0: the agent does not push a help number into an ordinary conversation.";
+  $("h4").innerHTML = `Compared its note with the book texts: ${h.proverka_ubrano ? E(h.proverka_ubrano) + " view(s) removed for matching a book" : "no passage matches a book"}.` + (h.proverka_popytok > 1 ? " It rewrote the note once." : "") + (d.glavnyj_vopros ? `<br><span class="small">Key question it proposed: ${E(d.glavnyj_vopros)}</span>` : "");
+  $("itog").textContent = `Answered in ${d.sek} s` + (d.zhdal_s > 1 ? `, of which ${d.zhdal_s} s in the queue` : "") + (d.ostalos != null ? ` · requests left for this code: ${d.ostalos}` : "") + ".";
+  $("res").hidden = false; $("res").scrollIntoView({behavior:"smooth"});
+}
+</script></body></html>
